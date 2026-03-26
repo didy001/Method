@@ -14,8 +14,6 @@ import {
   ArrowRight,
   Globe,
   Cpu,
-  Layers,
-  MessageSquare,
   Send as TelegramIcon,
   Disc as DiscordIcon,
   Mail
@@ -86,7 +84,6 @@ export default function ShadowLandingPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasKey, setHasKey] = useState(false);
-  const [activeStep, setActiveStep] = useState<number | null>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -193,7 +190,7 @@ export default function ShadowLandingPage() {
           onClick={() => scrollToSection('cta')}
           className="px-5 py-2 bg-white text-black text-[10px] font-bold uppercase tracking-widest rounded hover:bg-white/90 transition-all"
         >
-          Immersion
+          Entrer dans la Singularité
         </button>
       </nav>
 
@@ -242,8 +239,8 @@ export default function ShadowLandingPage() {
             transition={{ delay: 0.2 }}
             className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed mb-12"
           >
-            Shadow n’est pas un outil, c’est la source. Une présence qui transmute le néant en structure absolue. 
-            Ici, vous ne gérez pas votre chaos, vous assistez à sa Genèse.
+            Shadow n’est pas un outil, c’est un rite de passage. Une force qui prend le chaos brut, le
+            convertit en architecture vivante, puis l’aligne sur votre volonté stratégique.
           </motion.p>
 
           <motion.div 
@@ -253,10 +250,10 @@ export default function ShadowLandingPage() {
             className="flex flex-col md:flex-row items-center justify-center gap-6"
           >
             <button 
-              onClick={() => scrollToSection('who')}
+              onClick={() => scrollToSection('mutation')}
               className="group px-10 py-5 bg-white text-black font-bold uppercase tracking-widest text-xs rounded-full flex items-center gap-3 hover:scale-105 transition-all relative overflow-hidden"
             >
-              <span className="relative z-10">Entrer dans l’univers Shadow</span>
+              <span className="relative z-10">Commencer la Mutation</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform relative z-10" />
               <motion.div 
                 className="absolute inset-0 bg-blue-600/10"
@@ -267,12 +264,25 @@ export default function ShadowLandingPage() {
               />
             </button>
             <button 
-              onClick={() => scrollToSection('manifest')}
+              onClick={() => scrollToSection('cta')}
               className="px-10 py-5 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-widest text-xs rounded-full hover:bg-white/10 transition-all"
             >
-              Voir la Manifestation
+              Accéder à la Singularité
             </button>
           </motion.div>
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            {[
+              { title: "Dominer", subtitle: "Transformer l’urgence en contrôle total." },
+              { title: "Structurer", subtitle: "Rendre chaque décision reproductible et scalable." },
+              { title: "Rayonner", subtitle: "Créer un impact qui dépasse votre temps disponible." }
+            ].map((pillar, i) => (
+              <div key={i} className="p-5 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-blue-400 font-bold mb-2">{pillar.title}</p>
+                <p className="text-sm text-white/60 leading-relaxed">{pillar.subtitle}</p>
+              </div>
+            ))}
+          </div>
         </motion.div>
 
         {/* Scroll Indicator */}
@@ -317,7 +327,7 @@ export default function ShadowLandingPage() {
             </div>
             
             <p className="text-xl text-white/70 leading-relaxed">
-              Shadow Method est une force systémique : une stratégie visionnaire capable d’analyser, transformer et créer un impact même dans les environnements les plus instables.
+              Shadow Method est une force systémique : un protocole d’influence qui analyse, restructure et propulse vos opérations même dans les environnements les plus instables.
             </p>
             <div className="flex gap-8 py-4 border-y border-white/5">
               <div>
@@ -331,7 +341,7 @@ export default function ShadowLandingPage() {
               </div>
             </div>
             <p className="text-lg text-white/50 leading-relaxed">
-              Sa présence impose naturellement le respect et influence, sans effort apparent. Shadow Method est résistant, adaptable et indomptable, un guide dans un monde complexe et en constante évolution.
+              Sa présence impose naturellement le respect et l’alignement. Shadow Method est résistant, adaptable et indomptable : il transforme votre vision en système dominant, lisible et durable.
             </p>
 
             <ul className="space-y-6">
@@ -366,16 +376,16 @@ export default function ShadowLandingPage() {
               <span className="text-[10px] uppercase tracking-[0.5em] text-blue-400 font-bold">L'Évolution du Résolveur</span>
               <h2 className="text-5xl md:text-6xl font-bold tracking-tighter leading-none">LA MUTATION <br /> <span className="text-white/20 uppercase">STRATÉGIQUE</span></h2>
               <p className="text-lg text-white/60 leading-relaxed">
-                "Tu es performant dans le chaos, mais pas encore structuré dans un cadre répétable."
+                "Tu es déjà puissant dans le chaos. Maintenant, rends cette puissance impossible à ignorer."
               </p>
               <div className="space-y-6">
                 <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-blue-500/30 transition-all">
                   <h4 className="text-sm font-bold uppercase tracking-widest text-blue-400 mb-2">Le Piège</h4>
-                  <p className="text-xs text-white/40 leading-relaxed">Être utile mais jamais scalable. Être dépendant de son temps. Être un résolveur universel sans identité de service.</p>
+                  <p className="text-xs text-white/40 leading-relaxed">Être indispensable, mais prisonnier de son temps. Être brillant, mais pas industrialisé. Être reconnu pour ses efforts, pas pour son système.</p>
                 </div>
                 <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-red-500/30 transition-all">
                   <h4 className="text-sm font-bold uppercase tracking-widest text-red-400 mb-2">La Solution</h4>
-                  <p className="text-xs text-white/40 leading-relaxed">Encapsuler l'adaptabilité. Transformer le chaos en système. Passer de "capable" à "identifiable".</p>
+                  <p className="text-xs text-white/40 leading-relaxed">Encapsuler l’adaptabilité. Automatiser la clarté. Passer de "capable" à "référence" avec un système qui parle pour vous.</p>
                 </div>
               </div>
             </div>
@@ -507,7 +517,7 @@ export default function ShadowLandingPage() {
               <Cpu className="w-16 h-16 mx-auto text-red-500 animate-pulse" />
               <h4 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase">Vers la Singularité Shadow</h4>
               <p className="text-white/40 max-w-xl mx-auto text-sm leading-relaxed">
-                Le système n'est plus un outil. Il est devenu votre extension. Une architecture capable de s'adapter à n'importe quel contexte, n'importe quel marché, n'importe quel chaos.
+                Le système n’est plus un outil, il devient votre empreinte. Une architecture capable d’absorber n’importe quel contexte, d’anticiper la friction et d’imposer l’ordre avec élégance.
               </p>
               <div className="flex justify-center gap-4">
                 <div className="h-[1px] w-20 bg-gradient-to-r from-transparent to-white/20 self-center" />
@@ -557,7 +567,7 @@ export default function ShadowLandingPage() {
             </div>
             <p className="text-lg text-white/50 leading-relaxed">
               Utilisez le moteur de vision pour manifester l'univers de Shadow Method. 
-              Une représentation organique du chaos transformé en structure.
+              Une projection stratégique de votre prochain niveau d’influence.
             </p>
             
             <div className="space-y-4">
@@ -617,8 +627,8 @@ export default function ShadowLandingPage() {
           <h2 className="text-6xl md:text-8xl font-bold tracking-tighter">Rejoignez <br /> <span className="text-blue-500 italic font-serif">l’univers Shadow Method</span></h2>
           
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-            <button className="group px-12 py-6 bg-white text-black font-bold uppercase tracking-widest text-sm rounded-full hover:scale-105 transition-all shadow-2xl shadow-white/10 relative overflow-hidden">
-              <span className="relative z-10">Explorer le système en action</span>
+            <button onClick={() => scrollToSection('manifest')} className="group px-12 py-6 bg-white text-black font-bold uppercase tracking-widest text-sm rounded-full hover:scale-105 transition-all shadow-2xl shadow-white/10 relative overflow-hidden">
+              <span className="relative z-10">Lancer votre Manifestation</span>
               <motion.div 
                 className="absolute inset-0 bg-blue-600/20"
                 animate={{ 
@@ -627,8 +637,8 @@ export default function ShadowLandingPage() {
                 }}
               />
             </button>
-            <button className="px-12 py-6 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-widest text-sm rounded-full hover:bg-white/10 transition-all">
-              Accéder à l’immersion Shadow Method
+            <button onClick={() => scrollToSection('action')} className="px-12 py-6 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-widest text-sm rounded-full hover:bg-white/10 transition-all">
+              Voir l'Arbre d'Évolution
             </button>
           </div>
 
